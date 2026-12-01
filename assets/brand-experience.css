@@ -1,0 +1,627 @@
+/* Tienda El Castillo — Brand experience layer
+   Visual-only enhancement. No layout scripts, payments, auth or data logic are changed.
+   Palette: cloud white, ice blue, royal blue, deep navy; restrained antique gold. */
+
+:root {
+  --castle-ink: #13294b;
+  --castle-navy: #10284f;
+  --castle-blue: #2766d8;
+  --castle-blue-deep: #174b91;
+  --castle-ice: #edf4ff;
+  --castle-cloud: #f5f8fd;
+  --castle-line: #dfe8f4;
+  --castle-muted: #6b7d96;
+  --castle-gold: #d9ad54;
+  --castle-gold-soft: #f7edcf;
+  --castle-shadow: 0 18px 44px rgba(20, 47, 89, .085);
+  --castle-shadow-strong: 0 24px 60px rgba(15, 42, 87, .16);
+}
+
+/* A quieter canvas gives the product cards and real game artwork more importance. */
+html { scroll-behavior: smooth; }
+body {
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(91, 151, 232, .12), transparent 48%),
+    linear-gradient(180deg, #f7f9fd 0%, #f1f5fb 100%);
+  color: var(--castle-ink);
+}
+main { max-width: 1160px; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(39, 102, 216, .28) !important;
+  outline-offset: 3px;
+}
+
+/* Consistent header: quieter, more like a real storefront navigation bar. */
+.site-header {
+  height: 72px;
+  background: rgba(255, 255, 255, .92);
+  border-bottom: 1px solid rgba(215, 226, 241, .9);
+  box-shadow: 0 5px 22px rgba(19, 45, 85, .045);
+  backdrop-filter: blur(16px);
+}
+.header-inner { max-width: 1160px; padding-inline: 20px; }
+.brand { gap: 11px; }
+.brand-logo {
+  border-radius: 14px;
+  filter: drop-shadow(0 4px 9px rgba(18, 54, 109, .13));
+}
+.brand-name strong {
+  color: var(--castle-ink);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -.035em;
+}
+.brand-name span {
+  color: #71829b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.header-actions { gap: 9px; }
+.header-btn {
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid #dce6f3;
+  border-radius: 12px;
+  background: #fff;
+  color: #294363;
+  font-size: 11px;
+  font-weight: 850;
+  box-shadow: 0 3px 9px rgba(20, 46, 84, .035);
+}
+.header-btn:hover { border-color: #b9d0f0; background: #f8fbff; }
+.header-btn.primary, .primary-btn, .auth-submit-btn {
+  border: 1px solid #2560c6 !important;
+  background: linear-gradient(135deg, #3b7ce7 0%, #225dcc 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 18px rgba(39, 102, 216, .2) !important;
+}
+.header-btn.primary:hover, .primary-btn:hover, .auth-submit-btn:hover {
+  filter: brightness(1.045);
+  box-shadow: 0 11px 22px rgba(39, 102, 216, .24) !important;
+}
+
+/* Login / public entry: brand-first composition with an architectural castle cue. */
+#auth.auth-showcase-layout {
+  max-width: 1100px;
+  margin: 26px auto 34px;
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+  gap: 20px;
+  align-items: stretch;
+}
+#auth .auth-showcase {
+  min-height: 620px;
+  padding: clamp(25px, 3.2vw, 38px);
+  border: 1px solid rgba(211, 229, 255, .24);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 85% 17%, rgba(104, 170, 255, .38), transparent 30%),
+    radial-gradient(circle at 10% 92%, rgba(45, 115, 216, .27), transparent 34%),
+    linear-gradient(145deg, #0e2346 0%, #143c79 52%, #2363bd 100%);
+  box-shadow: var(--castle-shadow-strong);
+}
+#auth .auth-showcase::before {
+  width: 410px;
+  height: 410px;
+  right: -180px;
+  top: 76px;
+  border-color: rgba(255, 255, 255, .14);
+  box-shadow: 0 0 0 24px rgba(255, 255, 255, .025), 0 0 0 58px rgba(255, 255, 255, .018);
+}
+#auth .auth-showcase::after {
+  width: 236px;
+  height: 236px;
+  right: -92px;
+  top: 164px;
+  border-color: rgba(233, 196, 119, .23);
+}
+#auth .auth-showcase-copy { max-width: 620px; }
+#auth .auth-showcase .eyebrow {
+  padding: 8px 12px;
+  border: 1px solid rgba(220, 237, 255, .27);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .09);
+  color: #e9f2ff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .15em;
+}
+#auth .auth-showcase h1 {
+  max-width: 540px;
+  margin: 24px 0 13px;
+  color: #fff;
+  font-size: clamp(31px, 4vw, 46px);
+  font-weight: 950;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+#auth .auth-showcase-copy > p {
+  max-width: 495px;
+  color: #d7e7ff;
+  font-size: 13px;
+  line-height: 1.72;
+}
+#auth .auth-showcase-games {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 25px 0 18px;
+}
+#auth .auth-game-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(232, 242, 255, .22);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, .095);
+  box-shadow: 0 12px 27px rgba(3, 18, 45, .2);
+  backdrop-filter: blur(8px);
+}
+#auth .auth-game-art { height: auto; aspect-ratio: 16 / 9; background: #172e55; }
+#auth .auth-game-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .45s ease;
+}
+#auth .auth-game-card:hover .auth-game-art img { transform: scale(1.035); }
+#auth .auth-game-info {
+  align-items: flex-start;
+  min-height: 64px;
+  padding: 11px 12px;
+}
+#auth .auth-game-info strong { color: #fff; font-size: 12px; font-weight: 900; }
+#auth .auth-game-info div > span { color: #cdddf5; font-size: 9px; line-height: 1.4; }
+#auth .auth-available {
+  margin-top: 1px;
+  padding: 5px 7px;
+  border: 1px solid rgba(133, 235, 184, .34);
+  background: rgba(26, 145, 91, .19);
+  color: #c1f4d8;
+  font-size: 8px;
+  letter-spacing: .03em;
+}
+#auth .auth-game-lock {
+  padding: 8px 11px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  color: #dce9fb;
+  font-size: 9px;
+  line-height: 1.4;
+}
+#auth .auth-preview-gate {
+  padding: 14px 16px;
+  border: 1px solid rgba(233, 196, 119, .28);
+  border-radius: 15px;
+  background: linear-gradient(110deg, rgba(255, 255, 255, .105), rgba(255, 255, 255, .045));
+}
+#auth .auth-preview-gate strong {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+}
+#auth .auth-preview-gate span {
+  display: block;
+  margin-top: 4px;
+  color: #d5e5fa;
+  font-size: 10px;
+  line-height: 1.55;
+}
+#auth .auth-showcase-benefits { gap: 7px; margin-top: 16px; }
+#auth .auth-showcase-benefits span {
+  padding: 7px 9px;
+  border: 1px solid rgba(224, 239, 255, .17);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .075);
+  color: #e6f0ff;
+  font-size: 9px;
+}
+#auth .castle-seo-guides { gap: 7px; margin-top: 13px; }
+#auth .castle-seo-guides a {
+  min-height: 35px;
+  padding: 8px 10px;
+  border: 1px solid rgba(216, 234, 255, .18);
+  border-radius: 10px;
+  background: rgba(7, 25, 58, .16);
+  color: #e7f1ff;
+  font-size: 9px;
+  font-weight: 800;
+  text-decoration: none;
+}
+#auth .castle-seo-guides a:hover {
+  border-color: rgba(233, 196, 119, .55);
+  background: rgba(255, 255, 255, .1);
+}
+#auth .auth-panel {
+  align-self: center;
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid #e1eaf5;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, .98);
+  box-shadow: 0 20px 48px rgba(20, 48, 91, .09);
+}
+#auth .auth-login-heading { margin-bottom: 17px; }
+#auth .auth-login-kicker {
+  color: #5576a4;
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: .16em;
+}
+#auth .auth-panel h2 {
+  margin: 7px 0 6px;
+  color: var(--castle-ink);
+  font-size: 25px;
+  font-weight: 950;
+  letter-spacing: -.045em;
+}
+#auth .auth-login-heading p, #auth .auth-panel .subtle {
+  color: #6d7e95;
+  font-size: 11px;
+  line-height: 1.6;
+}
+#auth .auth-tabs {
+  padding: 4px;
+  border: 1px solid #e5edf7;
+  border-radius: 13px;
+  background: #f2f6fc;
+}
+#auth .auth-tabs button {
+  border-radius: 10px;
+  color: #71829a;
+  font-size: 11px;
+  font-weight: 850;
+}
+#auth .auth-tabs button.active {
+  background: #fff;
+  color: #205fc5;
+  box-shadow: 0 3px 10px rgba(19, 48, 90, .08);
+}
+#auth .field { margin: 12px 0; }
+#auth .field label { color: #465c79; font-size: 10px; font-weight: 850; }
+#auth .field input, #auth .field select {
+  min-height: 46px;
+  border: 1px solid #dce6f2;
+  border-radius: 12px;
+  background: #fbfdff;
+  color: #1d3455;
+  font-size: 12px;
+}
+#auth .field input:focus, #auth .field select:focus {
+  border-color: #7ca8e9;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(48, 111, 211, .1);
+}
+#auth .auth-submit-btn, #auth .block-btn {
+  min-height: 47px;
+  border-radius: 13px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* Logged-in home: a premium storefront, still using the existing real game assets. */
+#homeView .castle-home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 276px;
+  padding: clamp(24px, 3.4vw, 36px);
+  border: 1px solid rgba(218, 232, 255, .14);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 83% 25%, rgba(110, 174, 255, .3), transparent 29%),
+    radial-gradient(circle at 10% 100%, rgba(54, 121, 224, .25), transparent 38%),
+    linear-gradient(118deg, #10284f 0%, #174b91 58%, #2868c7 100%);
+  box-shadow: 0 18px 40px rgba(16, 47, 96, .16);
+}
+#homeView .castle-home-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 320px;
+  height: 320px;
+  right: 1%;
+  top: -112px;
+  border: 1px solid rgba(255, 255, 255, .17);
+  border-radius: 50%;
+  box-shadow: 0 0 0 19px rgba(255, 255, 255, .035), 0 0 0 47px rgba(255, 255, 255, .025);
+  pointer-events: none;
+}
+#homeView .castle-home-hero::after {
+  content: "♛";
+  position: absolute;
+  z-index: -1;
+  right: clamp(24px, 6vw, 76px);
+  top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  color: rgba(255, 255, 255, .08);
+  font-size: clamp(130px, 20vw, 220px);
+  line-height: 1;
+  pointer-events: none;
+}
+#homeView .castle-home-copy { max-width: 690px; }
+#homeView .hero-eyebrow {
+  padding: 7px 11px;
+  border: 1px solid rgba(221, 237, 255, .24);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .09);
+  color: #e8f2ff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+#homeView .castle-home-hero h1 {
+  max-width: 650px;
+  margin: 17px 0 11px;
+  color: #fff;
+  font-size: clamp(29px, 4.3vw, 45px);
+  line-height: 1.04;
+  font-weight: 950;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+#homeView .castle-home-hero p {
+  max-width: 585px;
+  color: #d9e8fc;
+  font-size: 12px;
+  line-height: 1.7;
+}
+#homeView .hero-buttons { gap: 9px; margin-top: 19px; }
+#homeView .hero-buttons .primary-btn {
+  min-height: 44px;
+  padding: 12px 17px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f7dc9b 0%, #d9ad54 100%) !important;
+  border: 1px solid rgba(255, 245, 215, .85) !important;
+  color: #17345b !important;
+  box-shadow: 0 8px 17px rgba(4, 22, 54, .15) !important;
+}
+#homeView .hero-buttons .primary-btn:hover { filter: brightness(1.035); }
+#homeView .hero-buttons .secondary-btn {
+  min-height: 44px;
+  border: 1px solid rgba(224, 239, 255, .24);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .11);
+  color: #fff;
+}
+#homeView .hero-buttons .castle-share-link {
+  color: #e5efff;
+  font-weight: 800;
+}
+#homeView .hero-visual .hero-brand-art,
+#homeView .hero-visual img {
+  filter: drop-shadow(0 18px 26px rgba(3, 20, 50, .28));
+}
+#homeView .benefit-row { gap: 11px; margin: 16px 0 23px; }
+#homeView .benefit {
+  min-height: 72px;
+  padding: 13px 14px;
+  border: 1px solid #e1eaf5;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 7px 18px rgba(23, 50, 91, .045);
+}
+#homeView .benefit-icon {
+  width: 37px;
+  height: 37px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #edf4ff, #dceaff);
+  color: #2766d8;
+}
+#homeView .benefit strong { color: #1d3558; font-size: 11px; font-weight: 900; }
+#homeView .benefit span:not(.benefit-icon) { color: #72839a; font-size: 9px; }
+#homeView .section { margin: 30px 0; }
+#homeView .section-head { margin-bottom: 15px; }
+#homeView .section-head h2 {
+  color: var(--castle-ink);
+  font-size: 21px;
+  font-weight: 950;
+  letter-spacing: -.04em;
+}
+#homeView .section-head h2::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--castle-blue), var(--castle-gold));
+}
+#homeView .section-head p { color: #75859b; font-size: 10px; line-height: 1.5; }
+#homeGames.catalog-grid { gap: 13px; }
+#homeGames .game-tile {
+  overflow: hidden;
+  border: 1px solid #dce6f2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 7px 20px rgba(23, 47, 88, .05);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+#homeGames .game-tile:hover {
+  transform: translateY(-3px);
+  border-color: #b9d0f0;
+  box-shadow: 0 15px 28px rgba(23, 58, 108, .11);
+}
+#homeGames .game-art { aspect-ratio: 1.55; }
+#homeGames .game-art-image { transition: transform .42s ease; }
+#homeGames .game-tile:hover .game-art-image { transform: scale(1.04); }
+#homeGames .tile-info { padding: 13px 14px 15px; }
+#homeGames .tile-title { color: #193354; font-size: 13px; font-weight: 950; }
+#homeGames .tile-meta { color: #7788a0; font-size: 9px; line-height: 1.45; }
+#homeGames .tile-status {
+  border: 1px solid #d4e9de;
+  border-radius: 30px;
+  background: #eff8f3;
+  color: #24714b;
+  font-size: 8px;
+  letter-spacing: .035em;
+}
+
+/* Product, order and support panels share one restrained surface language. */
+.panel, .auth-panel, .order-card, .catalog-product, .gift-tile,
+.game-tile, .wallet-panel, .wallet-history-card, .wallet-admin-card {
+  border-color: #e1e9f3;
+  box-shadow: 0 7px 20px rgba(22, 48, 86, .045);
+}
+.panel, .wallet-panel { border-radius: 17px; }
+.panel h2, .panel h3 { color: #1b3559; font-weight: 900; }
+.section-head p, .subtle { color: #70819a; }
+.catalog-product { border-radius: 17px; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.catalog-product:hover { transform: translateY(-2px); border-color: #c2d6f1; box-shadow: 0 13px 26px rgba(20, 50, 93, .085); }
+.catalog-product .price { color: #245fca; }
+
+/* These rules are ready for the current production carousel and Coronas wallet
+   when this stylesheet is transplanted to the matching production markup. */
+#coronasPromoCarousel {
+  overflow: hidden;
+  border: 1px solid #dbe6f3;
+  border-radius: 21px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(18, 48, 92, .075);
+}
+#coronasPromoCarousel .coronas-promo-heading {
+  background: linear-gradient(105deg, #f5f9ff, #edf4ff 66%, #f8fbff);
+}
+#coronasPromoCarousel .coronas-promo-heading strong {
+  color: #1b3b68;
+  font-size: 13px;
+  font-weight: 950;
+}
+#coronasPromoCarousel .coronas-promo-slide {
+  min-height: 222px;
+  padding: 20px clamp(16px, 3vw, 28px);
+}
+#coronasPromoCarousel .coronas-promo-slide--first {
+  background:
+    radial-gradient(circle at 18% 52%, rgba(255, 255, 255, .13), transparent 32%),
+    linear-gradient(115deg, #10284f, #174b91 58%, #2766c8);
+}
+#coronasPromoCarousel .coronas-promo-slide--invite,
+#coronasPromoCarousel .coronas-promo-slide--auto {
+  background:
+    radial-gradient(circle at 17% 50%, rgba(255, 255, 255, .94), transparent 34%),
+    linear-gradient(115deg, #f7faff, #e8f1fc 60%, #dfeafa);
+}
+#coronasPromoCarousel .coronas-promo-copy h2 { font-weight: 950; letter-spacing: -.045em; }
+#coronasPromoCarousel .coronas-promo-bottom { background: #fbfdff; }
+.wallet-hero {
+  border: 1px solid rgba(218, 233, 255, .16);
+  background:
+    radial-gradient(circle at 80% 25%, rgba(115, 175, 255, .28), transparent 30%),
+    linear-gradient(125deg, #10284f, #174b91 58%, #2868c7);
+  box-shadow: 0 16px 34px rgba(20, 55, 112, .15);
+}
+.wallet-coin, .wallet-coin-art {
+  border: 1px solid rgba(245, 222, 170, .42);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .06));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .2), 0 13px 25px rgba(5, 24, 61, .18);
+}
+.wallet-coin img, .wallet-coin-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 5px;
+  filter: drop-shadow(0 6px 10px rgba(4, 22, 52, .25));
+}
+
+/* Better reading rhythm and lower-contrast controls in secondary views. */
+.store-view { animation: castle-view-enter .24s ease both; }
+@keyframes castle-view-enter {
+  from { opacity: .75; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.field label { color: #4c607d; font-weight: 800; }
+.field input, .field select, .field textarea,
+.search-input {
+  border-color: #dbe5f2;
+  border-radius: 12px;
+  background: #fbfdff;
+}
+.field input:focus, .field select:focus, .field textarea:focus,
+.search-input:focus {
+  border-color: #7fa9e6;
+  box-shadow: 0 0 0 3px rgba(39, 102, 216, .1);
+}
+.primary-btn { border-radius: 12px; font-weight: 900; }
+.secondary-btn { border-radius: 12px; }
+.bottom-nav {
+  border-top: 1px solid #e0e9f4;
+  box-shadow: 0 -7px 24px rgba(18, 46, 88, .05);
+}
+.nav-item { font-weight: 850; }
+.nav-item.active {
+  background: linear-gradient(180deg, #eff5ff, #e5efff);
+  color: #225fca;
+}
+.site-footer { border-color: #e2eaf4; }
+
+/* Smaller screens: preserve the visual hierarchy without making the site heavier. */
+@media (max-width: 920px) {
+  #auth.auth-showcase-layout { max-width: 680px; grid-template-columns: 1fr; }
+  #auth .auth-showcase { min-height: 0; }
+  #auth .auth-panel { width: 100%; }
+}
+@media (max-width: 600px) {
+  .site-header { height: 64px; }
+  .header-inner { padding-inline: 13px; }
+  .brand-logo { width: 38px; height: 38px; }
+  .brand-name strong { font-size: 13px; }
+  .brand-name span { font-size: 8px; }
+  .header-btn { min-height: 37px; padding: 8px 10px; font-size: 10px; }
+  main { padding-top: 12px; }
+  #auth.auth-showcase-layout { margin: 12px auto 24px; gap: 12px; }
+  #auth .auth-showcase { padding: 21px 17px; border-radius: 22px; }
+  #auth .auth-showcase h1 { margin-top: 18px; font-size: clamp(29px, 8vw, 36px); }
+  #auth .auth-showcase-copy > p { font-size: 11px; }
+  #auth .auth-showcase-games { gap: 8px; margin: 19px 0 14px; }
+  #auth .auth-game-card { border-radius: 13px; }
+  #auth .auth-game-info { display: block; padding: 9px; min-height: 70px; }
+  #auth .auth-game-info strong { font-size: 10px; line-height: 1.35; }
+  #auth .auth-game-info div > span { font-size: 8px; }
+  #auth .auth-available { display: inline-block; margin-top: 6px; }
+  #auth .auth-game-lock { padding: 7px 8px; font-size: 8px; }
+  #auth .auth-preview-gate { padding: 11px 12px; }
+  #auth .auth-preview-gate strong { font-size: 10px; }
+  #auth .auth-preview-gate span { font-size: 9px; }
+  #auth .auth-showcase-benefits { gap: 5px; }
+  #auth .auth-showcase-benefits span { padding: 6px 8px; font-size: 8px; }
+  #auth .castle-seo-guides a { min-height: 33px; font-size: 8px; }
+  #auth .auth-panel { padding: 21px 17px; border-radius: 21px; }
+  #homeView .castle-home-hero { min-height: 0; padding: 22px 18px; border-radius: 21px; }
+  #homeView .castle-home-hero::after { right: -6px; top: 24%; font-size: 130px; }
+  #homeView .castle-home-hero h1 { max-width: 340px; font-size: clamp(28px, 8vw, 35px); }
+  #homeView .castle-home-hero p { font-size: 11px; }
+  #homeView .hero-buttons { gap: 7px; }
+  #homeView .hero-buttons button { min-height: 40px; padding: 10px 12px; font-size: 10px; }
+  #homeView .benefit-row { gap: 7px; margin: 12px 0 20px; }
+  #homeView .benefit { min-height: 69px; padding: 9px 8px; gap: 7px; }
+  #homeView .benefit-icon { width: 30px; height: 30px; flex-basis: 30px; }
+  #homeView .benefit strong { font-size: 9px; }
+  #homeView .benefit span:not(.benefit-icon) { font-size: 8px; }
+  #homeView .section-head h2 { font-size: 19px; }
+  #homeGames.catalog-grid { gap: 9px; }
+  #homeGames .game-tile { border-radius: 15px; }
+  #homeGames .tile-info { padding: 10px 10px 12px; }
+  #homeGames .tile-title { font-size: 11px; }
+  #homeGames .tile-meta { font-size: 8px; }
+  #coronasPromoCarousel .coronas-promo-slide { grid-template-columns: 104px minmax(0, 1fr); gap: 10px; min-height: 195px; padding: 14px 12px; }
+  #coronasPromoCarousel .coronas-promo-art { min-height: 116px; }
+  #coronasPromoCarousel .coronas-promo-art img { width: 112px; max-height: 112px; }
+  #coronasPromoCarousel .coronas-promo-art-tag { min-width: 45px; min-height: 45px; font-size: 14px; }
+  #coronasPromoCarousel .coronas-promo-copy h2 { font-size: 17px; }
+  #coronasPromoCarousel .coronas-promo-copy p { font-size: 9px; }
+  #coronasPromoCarousel .coronas-promo-cta { min-height: 34px; padding: 8px 10px; font-size: 9px; }
+}
+@media (max-width: 380px) {
+  #homeView .benefit-row { grid-template-columns: 1fr; }
+  #homeView .benefit { min-height: 56px; }
+  #auth .auth-showcase-games { grid-template-columns: 1fr 1fr; }
+  #coronasPromoCarousel .coronas-promo-slide { grid-template-columns: 88px minmax(0, 1fr); }
+  #coronasPromoCarousel .coronas-promo-art img { width: 94px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .store-view, #homeGames .game-tile, #auth .auth-game-art img { animation: none !important; transition: none !important; }
+}
