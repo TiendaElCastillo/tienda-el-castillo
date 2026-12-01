@@ -625,3 +625,110 @@ select:focus-visible, textarea:focus-visible {
   html { scroll-behavior: auto; }
   .store-view, #homeGames .game-tile, #auth .auth-game-art img { animation: none !important; transition: none !important; }
 }
+
+
+/* Current storefront compatibility: the published build uses .home-intro rather
+   than .castle-home-hero. Keep this section visually aligned during migration. */
+#homeView .home-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 8px 0 20px;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid rgba(219, 234, 255, .18);
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 88% 22%, rgba(115, 177, 255, .3), transparent 30%),
+    radial-gradient(circle at 12% 100%, rgba(53, 118, 216, .24), transparent 36%),
+    linear-gradient(118deg, #10284f 0%, #174b91 58%, #2868c7 100%);
+  color: #fff;
+  box-shadow: 0 17px 38px rgba(16, 47, 96, .15);
+}
+#homeView .home-intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 285px;
+  height: 285px;
+  right: 4%;
+  top: -116px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(255, 255, 255, .03), 0 0 0 44px rgba(255, 255, 255, .02);
+  pointer-events: none;
+}
+#homeView .home-intro::after {
+  content: "♛";
+  position: absolute;
+  z-index: -1;
+  right: clamp(15px, 4vw, 54px);
+  top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  color: rgba(255, 255, 255, .075);
+  font-size: clamp(112px, 18vw, 185px);
+  line-height: 1;
+  pointer-events: none;
+}
+#homeView .home-intro > img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: clamp(106px, 14vw, 148px);
+  height: auto;
+  margin: 0 auto 8px;
+  filter: drop-shadow(0 13px 19px rgba(2, 18, 45, .25));
+}
+#homeView .home-intro .hero-eyebrow {
+  position: relative;
+  z-index: 1;
+  padding: 7px 10px;
+  border: 1px solid rgba(221, 237, 255, .24);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .09);
+  color: #e8f2ff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+#homeView .home-intro .page-view-title {
+  position: relative;
+  z-index: 1;
+  margin: 15px 0 9px;
+  color: #fff;
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 950;
+  line-height: 1.06;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+#homeView .home-intro p {
+  position: relative;
+  z-index: 1;
+  max-width: 690px;
+  color: #dceaff;
+  font-size: 12px;
+  line-height: 1.68;
+}
+#homeView .home-intro .home-intro-signature {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 13px;
+  color: #f2dfb7;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .04em;
+}
+#homeView .home-intro .home-intro-signature img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  #homeView .home-intro { margin: 3px 0 15px; padding: 21px 17px; border-radius: 21px; }
+  #homeView .home-intro > img { width: 94px; margin-bottom: 6px; }
+  #homeView .home-intro .page-view-title { font-size: clamp(23px, 7vw, 29px); }
+  #homeView .home-intro p { font-size: 10px; }
+}
