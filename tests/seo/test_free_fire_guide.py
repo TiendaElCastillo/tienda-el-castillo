@@ -69,6 +69,12 @@ class FreeFireGuideSeoTests(unittest.TestCase):
         self.assertIn("uid", self.visible)
         self.assertIn("contraseña", self.visible)
 
+    def test_mobile_viewport_keeps_browser_zoom_available(self):
+        viewport = re.search(r'<meta name="viewport" content="([^"]+)"', self.html).group(1)
+        self.assertIn("width=device-width", viewport)
+        self.assertNotIn("user-scalable=no", viewport)
+        self.assertNotIn("maximum-scale=1", viewport)
+
     def test_guide_does_not_expose_a_public_price(self):
         self.assertIsNone(
             re.search(r"\b\d[\d.,]*\s*(?:cup|usd)\b", self.visible, re.I)
