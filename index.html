@@ -1690,13 +1690,13 @@ body{min-width:0}
   <p id="checkoutPlayerMsg" class="msg" role="status" aria-live="polite"></p>
  </div>
  <div id="checkoutStagePayment" class="checkout-stage-panel hidden">
-  <div class="checkout-stage-title"><strong>Completa los datos de pago</strong><small>Envía la cantidad exacta y conserva el comprobante original.</small></div>
+  <div class="checkout-stage-title"><strong>Completa los datos de pago</strong><small>Realiza el pago y conserva el comprobante original.</small></div>
   <div class="field"><label>Selecciona el método de pago</label><div id="checkoutPaymentMethods" class="checkout-payment-methods" role="group" aria-label="Método de pago"></div><select id="payment" class="hidden" aria-hidden="true" tabindex="-1" onchange="updateCheckoutSummary()"><option value="Transferencia CUP">Transferencia CUP</option><option value="Saldo móvil">Saldo móvil</option><option value="USDT">USDT</option><option value="Saldo de Tienda El Castillo">Saldo de Tienda El Castillo</option></select></div>
   <div id="checkoutSummary" class="checkout-summary" aria-live="polite"></div><p id="walletCheckoutNote" class="track-note" aria-live="polite"></p>
   <div class="field hidden" id="senderPhoneWrap"><label id="senderPhoneLabel" for="senderPhone">¿Desde qué número haces el pago? (obligatorio)</label><div class="cuba-phone-control"><span class="cuba-phone-prefix">🇨🇺 +53</span><input id="senderPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="xxxxxxxx" maxlength="20" aria-label="Ocho dígitos del móvil cubano desde el que pagaste"></div><small class="field-hint" id="senderPhoneHelp">Escribe los 8 dígitos de la línea desde la que realizaste el pago.</small></div>
   <div id="paymentInstructions" class="payment-data-panel" role="status" aria-live="polite"></div>
   <div class="field hidden" id="referenceWrap"><label id="referenceLabel" for="reference">Nro. Transacción (obligatorio)</label><input id="reference" inputmode="text" autocapitalize="characters" autocomplete="off" minlength="3" maxlength="100" placeholder="Ej. AY600UJ716R999" oninput="this.value=this.value.toUpperCase().replace(/\\s/g,'')"><small id="referenceHelp" class="field-hint">Copia el código que aparece junto a «Nro. Transacción» en el comprobante del banco. Es único para cada pago.</small></div>
-  <div class="field hidden" id="reportedAmountWrap"><label for="reportedAmount">Cantidad exacta de saldo móvil enviada</label><input id="reportedAmount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="Escribe el importe exacto"></div>
+  <div class="field hidden" id="reportedAmountWrap"><label for="reportedAmount">Cantidad exacta de USDT enviada</label><input id="reportedAmount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="Escribe el importe exacto"></div>
   <div class="field proof-field" id="proofWrap"><label id="proofLabel" for="paymentProof">Captura del comprobante (obligatoria)</label><input class="proof-input" id="paymentProof" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewPaymentProof()"><label class="proof-dropzone" for="paymentProof"><span class="proof-icon" aria-hidden="true">↑</span><span class="proof-copy"><strong id="proofTitle">Añadir comprobante</strong><small id="proofHelp">La captura debe mostrar el importe, la fecha, el destinatario y el Nro. de transacción. JPG, PNG o WEBP; máximo 5 MB.</small><small class="proof-limits">No recortes ni tapes los datos de la operación.</small></span><img id="proofPreview" class="proof-preview hidden" alt="Vista previa del comprobante seleccionado"></label></div>
   <div class="privacy-consent"><label for="privacyConsent"><input id="privacyConsent" type="checkbox" value="yes"><span>He leído y acepto la <a href="#privacidad" onclick="showView('privacy');return false">Política de privacidad</a> y los <a href="#condiciones" onclick="showView('terms');return false">Términos de compra</a>.</span></label></div>
   <div class="notice checkout-safety-note"><strong>Importante:</strong> no tenemos conexión automática con los SMS de tu banco. La captura y los datos son obligatorios; revisaremos el pago manualmente antes de autorizar la recarga. Adjuntar una imagen no confirma que el dinero haya llegado.</div>
@@ -3146,13 +3146,13 @@ function updatePaymentFields(){
  const isWallet=method==="Saldo de Tienda El Castillo",isTransfer=method==="Transferencia CUP",isMobile=method==="Saldo móvil",isUsdt=method==="USDT";
  $("referenceWrap")?.classList.toggle("hidden",isWallet||(!isTransfer&&!isUsdt));
  $("senderPhoneWrap")?.classList.toggle("hidden",isWallet||(!isTransfer&&!isMobile));
- $("reportedAmountWrap")?.classList.toggle("hidden",isWallet||(!isMobile&&!isUsdt));
+ $("reportedAmountWrap")?.classList.toggle("hidden",isWallet||!isUsdt);
  $("proofWrap")?.classList.toggle("hidden",isWallet);
  $("reference").required=!isWallet&&(isTransfer||isUsdt);
  $("reference").minLength=isUsdt?64:isTransfer?3:0;
  $("reference").maxLength=isUsdt?64:100;
  $("senderPhone").required=!isWallet&&(isTransfer||isMobile);
- $("reportedAmount").required=!isWallet&&(isMobile||isUsdt);
+ $("reportedAmount").required=!isWallet&&isUsdt;
  $("reportedAmount").min=isUsdt?"0.000001":"1";
  $("reportedAmount").step=isUsdt?"0.000001":"0.01";
  $("paymentProof").required=!isWallet;
@@ -3161,7 +3161,7 @@ function updatePaymentFields(){
  $("senderPhoneLabel").textContent=isMobile?"¿Desde qué número enviaste el saldo? (obligatorio)":"¿Desde qué número haces la transferencia? (obligatorio)";
  $("senderPhoneHelp").textContent=isTransfer?"Tiene que ser la misma línea con la que entras a Transfermóvil. No escribas el número receptor de la tienda.":"Escribe la línea desde la que enviaste el saldo móvil.";
  $("senderPhone").placeholder="xxxxxxxx";
- if($("reportedAmount").previousElementSibling)$("reportedAmount").previousElementSibling.textContent=isUsdt?"Cantidad exacta de USDT enviada":"Cantidad exacta de saldo móvil enviada";
+ 
  $("proofLabel").textContent=isUsdt?"Captura del envío USDT (obligatoria)":isMobile?"Captura del SMS de ETECSA (obligatoria)":"Captura completa de Transfermóvil (obligatoria)";
  $("proofHelp").textContent=isUsdt?"La captura debe mostrar la red, la dirección receptora, el importe y el hash de la transacción. La tienda comprobará el pago manualmente. JPG, PNG o WEBP; máximo 5 MB.":isMobile?"La captura debe mostrar el envío, el número receptor, la fecha y el importe. JPG, PNG o WEBP; máximo 5 MB.":"La captura debe mostrar el importe, la fecha, la tarjeta destinataria y el Nro. de transacción. JPG, PNG o WEBP; máximo 5 MB.";
  window.updateCheckoutSubmitState?.();
@@ -3253,7 +3253,7 @@ async function uploadProofForOrder(orderId,method,file,reference,senderPhone,rep
  const {data:order,error:orderError}=await db.from("orders").select("id,price,payment_method,status,payment_source").eq("id",orderId).eq("user_id",currentUser.id).maybeSingle();
  if(orderError||!order)throw new Error("No se pudo comprobar el pedido de tu cuenta.");
  if(order.payment_source!=="direct"||!["pending","payment_review"].includes(order.status))throw new Error("Este pedido ya no admite comprobantes.");
- if((method==="Saldo móvil"||method==="USDT")&&(!Number.isFinite(Number(reportedAmount))||Number(reportedAmount)<=0||Math.abs(Number(reportedAmount)-Number(order.price))>(method==="USDT"?0.000001:0.01)))throw new Error("El importe enviado debe coincidir exactamente con el precio del paquete: "+money(order.price)+" "+(method==="USDT"?"USDT":"unidades de saldo")+".");
+ if(method==="USDT"&&(!Number.isFinite(Number(reportedAmount))||Number(reportedAmount)<=0||Math.abs(Number(reportedAmount)-Number(order.price))>0.000001))throw new Error("El importe enviado debe coincidir exactamente con el precio del paquete: "+money(order.price)+" USDT.");
  if(method==="Transferencia CUP"&&reportedAmount!==null&&reportedAmount!==undefined&&reportedAmount!=="")throw new Error("No escribas importe manual para la transferencia bancaria.");
  const uploadFile=await optimizeProofForUpload(file);
  const ext=uploadFile.type==="image/jpeg"?"jpg":uploadFile.type==="image/png"?"png":"webp";
@@ -3266,7 +3266,7 @@ async function uploadProofForOrder(orderId,method,file,reference,senderPhone,rep
   p_proof_path:path,
   p_reference:(method==="Transferencia CUP"||method==="USDT")?tx:null,
   p_sender_phone:method==="USDT"?null:phone,
-  p_reported_amount:(method==="Saldo móvil"||method==="USDT")?Number(reportedAmount):null
+  p_reported_amount:method==="USDT"?Number(reportedAmount):null
  });
  if(result.error)throw new Error("La imagen se subió, pero no se pudo asociar al pedido: "+result.error.message);
  return result.data;
@@ -3380,9 +3380,9 @@ async function placeOrder(){
  const senderPhoneNational=cubaMobileNational($("senderPhone").value);
  if((method==="Transferencia CUP"||method==="Saldo móvil")&&!senderPhoneNational){$("ordermsg").textContent="Escribe los 8 dígitos válidos de tu móvil cubano (empieza por 5).";return;}
  const senderPhone=senderPhoneNational?"+53"+senderPhoneNational:"";
- const reportedAmount=(method==="Saldo móvil"||method==="USDT")?Number($("reportedAmount").value):null;
- if((method==="Saldo móvil"||method==="USDT")&&(!Number.isFinite(reportedAmount)||reportedAmount<=0||Math.abs(reportedAmount-Number(price))>(method==="USDT"?0.000001:0.01))){
-  $("ordermsg").textContent="El importe debe coincidir exactamente con el precio del paquete: "+money(price)+" "+(method==="USDT"?"USDT":"unidades de saldo")+".";return;
+ const reportedAmount=method==="USDT"?Number($("reportedAmount").value):null;
+ if(method==="USDT"&&(!Number.isFinite(reportedAmount)||reportedAmount<=0||Math.abs(reportedAmount-Number(price))>0.000001)){
+  $("ordermsg").textContent="El importe debe coincidir exactamente con el precio del paquete: "+money(price)+" USDT.";return;
  }
  if(button){button.disabled=true;button.textContent="Creando pedido…";}
  $("ordermsg").textContent="";
@@ -3484,7 +3484,7 @@ function renderOrderProofRetryForm(order){
  const unit=method==="USDT"?" USDT":method==="Saldo móvil"?" unidades de saldo móvil":" CUP";
  const phone=(method==="Transferencia CUP"||method==="Saldo móvil")?'<div class="field"><label for="retry-sender-'+id+'">Teléfono desde el que hiciste el pago</label><div class="cuba-phone-control"><span class="cuba-phone-prefix">🇨🇺 +53</span><input id="retry-sender-'+id+'" data-order-retry-sender type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="xxxxxxxx" maxlength="20"></div></div>':"";
  const reference=method==="Transferencia CUP"?'<div class="field"><label for="retry-reference-'+id+'">N.º de transacción bancaria</label><input id="retry-reference-'+id+'" data-order-retry-reference maxlength="100" placeholder="Nro. de Transacción"></div>':method==="USDT"?'<div class="field"><label for="retry-reference-'+id+'">Hash / TxID USDT (64 caracteres)</label><input id="retry-reference-'+id+'" data-order-retry-reference maxlength="64" autocapitalize="off" placeholder="Pega el hash completo"></div>':"";
- const amount=(method==="Saldo móvil"||method==="USDT")?'<div class="field"><label for="retry-amount-'+id+'">Cantidad exacta enviada ('+(method==="USDT"?"USDT":"saldo móvil")+')</label><input id="retry-amount-'+id+'" data-order-retry-amount type="number" inputmode="decimal" min="0.01" step="'+(method==="USDT"?"0.000001":"0.01")+'" placeholder="Importe exacto"></div>':"";
+ const amount=method==="USDT"?'<div class="field"><label for="retry-amount-'+id+'">Cantidad exacta enviada (USDT)</label><input id="retry-amount-'+id+'" data-order-retry-amount type="number" inputmode="decimal" min="0.000001" step="0.000001" placeholder="Importe exacto"></div>':"";
  return '<details class="order-proof-retry"><summary>Completar comprobante de este pedido</summary><p class="track-note">Importe de este pedido: <strong>'+money(order.price)+unit+'</strong>. Adjunta la prueba de este mismo pago. No repitas la transferencia ni crees otro pedido.</p>'+guidance+phone+reference+amount+'<div class="field proof-field"><label for="retry-proof-'+id+'">Captura del comprobante (obligatoria)</label><input id="retry-proof-'+id+'" data-order-retry-proof type="file" accept="image/jpeg,image/png,image/webp"></div><button type="button" class="primary-btn" data-retry-order-proof data-order-id="'+id+'" data-payment-method="'+clean(method)+'">Enviar comprobante al mismo pedido</button><p class="msg" role="status" aria-live="polite"></p></details>';
 }
 async function retryMissingOrderProof(orderId,button){
@@ -3492,7 +3492,7 @@ async function retryMissingOrderProof(orderId,button){
  const card=button.closest("[data-order-card-id]");if(!card)return;
  const method=button.dataset.paymentMethod||"",file=card.querySelector("[data-order-retry-proof]")?.files?.[0]||null;
  const reference=card.querySelector("[data-order-retry-reference]")?.value?.trim()||"",sender=card.querySelector("[data-order-retry-sender]")?.value?.trim()||"";
- const amountField=card.querySelector("[data-order-retry-amount]"),amount=(method==="Saldo móvil"||method==="USDT")?Number(amountField?.value||0):null;
+ const amountField=card.querySelector("[data-order-retry-amount]"),amount=method==="USDT"?Number(amountField?.value||0):null;
  const msg=card.querySelector(".msg[role='status']"),original=button.textContent;
  button.disabled=true;button.textContent="Enviando comprobante…";if(msg)msg.textContent="";
  try{
@@ -4791,7 +4791,7 @@ async function loadAllOrders(options={}){
     '<div class="admin-order-field"><span>Jugador</span><strong>'+clean(o.player_id)+' '+(o.player_name?"("+clean(o.player_name)+")":"")+'</strong></div>'+
     '<div class="admin-order-field"><span>Precio cobrado</span><strong>'+money(o.price)+' '+clean(o.payment_method)+(o.payment_source==="wallet"?" · USD":"")+'</strong></div>'+
     '<div class="admin-order-field"><span>Móvil remitente</span><strong>'+clean(o.payment_sender_phone||"No indicado")+'</strong></div>'+
-    (o.payment_method==="Saldo móvil"?'<div class="admin-order-field"><span>Saldo declarado</span><strong>'+money(o.payment_reported_amount)+' unidades</strong></div>':"")+
+    (o.payment_method==="Saldo móvil"&&Number(o.payment_reported_amount)>0?'<div class="admin-order-field"><span>Importe declarado en registro anterior</span><strong>'+money(o.payment_reported_amount)+' unidades</strong></div>':"")+
     '<div class="admin-order-field"><span>N.º transacción</span><strong>'+clean(o.payment_reference||"No indicado")+'</strong></div>'+
     '<div class="admin-order-field admin-order-proof"><span>Comprobante</span><strong>'+proofLink+'</strong></div>'+
    '</div>'+
