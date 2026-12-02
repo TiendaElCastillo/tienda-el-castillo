@@ -54,10 +54,9 @@ class FreeFireGuideSeoTests(unittest.TestCase):
             "Diamantes Free Fire en Cuba por ID | Tienda El Castillo",
         )
 
-    def test_guide_links_to_hub_payment_and_order_status(self):
+    def test_guide_links_to_existing_hub_and_mobile_legends_guide(self):
         self.assertIn("./recargas-juegos-cuba.html", self.links)
-        self.assertIn("./como-pagar-recargas-juegos-cuba.html", self.links)
-        self.assertIn("./consultar-estado-recarga-cuba.html", self.links)
+        self.assertIn("./recargar-mobile-legends-cuba.html", self.links)
 
     def test_hub_links_to_diamonds_guide_with_descriptive_anchor(self):
         self.assertIn(
@@ -74,6 +73,9 @@ class FreeFireGuideSeoTests(unittest.TestCase):
         self.assertIsNone(
             re.search(r"\b\d[\d.,]*\s*(?:cup|usd)\b", self.visible, re.I)
         )
+
+    def test_guide_preserves_posthog_measurement(self):
+        self.assertIn('./assets/posthog.js?v=3', self.html)
 
 
 if __name__ == "__main__":
