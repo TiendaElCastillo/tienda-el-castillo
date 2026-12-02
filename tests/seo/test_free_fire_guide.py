@@ -1,6 +1,5 @@
 from html.parser import HTMLParser
 from pathlib import Path
-import re
 import unittest
 
 
@@ -17,18 +16,18 @@ class GuideParser(HTMLParser):
         self.canonical = None
         self.links = []
         self.body_parts = []
-        self._capture = None
-        self._capture_parts = []
+        self.capture = None
+        self.capture_parts = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "h1":
             self.h1_count += 1
-            self._capture = "h1"
-            self._capture_parts = []
+            self.capture = "h1"
+            self.capture_parts = []
         elif tag == "title":
-            self._capture = "title"
-            self._capture_parts = []
+            self.capture = "title"
+            self.capture_parts = []
         elif tag == "meta":
             key = attrs.get("property") or attrs.get("name")
             if key:
@@ -36,22 +35,20 @@ class GuideParser(HTMLParser):
         elif tag == "link" and attrs.get("rel") == "canonical":
             self.canonical = attrs.get("href")
         elif tag == "a":
-            self.links.append({"href": attrs.get("href", ""), "text": []})
+            self.links.append(attrs.get("href", ""))
 
     def handle_data(self, data):
-        if self._capture:
-            self._capture_parts.append(data)
+        if self.capture:
+            self.capture_parts.append(data)
         self.body_parts.append(data)
-        if self.links:
-            self.links[-1]["text"].append(data)
 
     def handle_endtag(self, tag):
-        if tag == "h1" and self._capture == "h1":
-            self.h1_parts.append(" ".join(self._capture_parts).strip())
-            self._capture = None
-        elif tag == "title" and self._capture == "title":
-            self.title_parts.append(" ".join(self._capture_parts).strip())
-            self._capture = None
+        if tag == "h1" and self.capture == "h1":
+            self.h1_parts.append(" ".join(self.capture_parts).strip())
+            self.capture = None
+        elif tag == "title" and self.capture == "title":
+            self.title_parts.append(" ".join(self.capture_parts).strip())
+            self.capture = None
 
     @property
     def title(self):
@@ -63,7 +60,7 @@ class GuideParser(HTMLParser):
 
     @property
     def body_text(self):
-        return re.sub(r"\\s+", " ", " ".join(self.body_parts)).strip()
+        return " ".join(" ".join(self.body_parts).split())
 
 
 class FreeFireGuideSeoTests(unittest.TestCase):
@@ -91,12 +88,13 @@ class FreeFireGuideSeoTests(unittest.TestCase):
         )
         self.assertEqual(self.parser.canonical, public_url)
         self.assertEqual(self.parser.meta.get("og:url"), public_url)
+        self.assertEqual(self.parser.meta.get("og:title"),
+                         "Diamantes Free Fire en Cuba por ID | Tienda El Castillo")
 
     def test_guide_links_to_hub_payment_and_order_status(self):
-        hrefs = {link["href"] for link in self.parser.links}
-        self.assertIn("./recargas-juegos-cuba.html", hrefs)
-        self.assertIn("./como-pagar-recargas-juegos-cuba.html", hrefs)
-        self.assertIn("./consultar-estado-recarga-cuba.html", hrefs)
+        self.assertIn("./recargas-juegos-cuba.html", self.parser.links)
+        self.assertIn("./como-pagar-recargas-juegos-cuba.html", self.parser.links)
+        self.assertIn("./consultar-estado-recarga-cuba.html", self.parser.links)
 
     def test_guide_keeps_verified_region_and_safe_identifier(self):
         body = self.parser.body_text.lower()
@@ -105,10 +103,13 @@ class FreeFireGuideSeoTests(unittest.TestCase):
         self.assertIn("contraseña", body)
 
     def test_guide_does_not_expose_a_public_price(self):
-        self.assertNotRegex(
-            self.parser.body_text,
-            r"\\b\\d[\\d.,]*\\s*(?:cup|usd)\\b",
-        )
+        tokens = self.parser.body_text.upper().split()
+        for index, token in enumerate(tokens):
+            if token.rstrip(".,:") in {"CUP", "USD"} and index:
+                self.assertFalse(
+                    any(character.isdigit() for character in tokens[index - 1]),
+                    "La guía pública no debe revelar precios ni importes.",
+                )
 
 
 if __name__ == "__main__":
