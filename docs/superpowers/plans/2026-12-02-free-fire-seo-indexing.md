@@ -47,7 +47,7 @@
 ### Task 2: Actualizar la guía con la versión oficial actual
 
 **Files:**
-- Modify: `recargar-free-fire-cuba.html`, `recargas-juegos-cuba.html`
+- Modify: `recargar-free-fire-cuba.html`, `recargas-juegos-cuba.html`\n- Create: `assets/posthog.js` (current measurement helper used by the guide)
 - Documentation already created: `docs/superpowers/specs/2026-12-02-free-fire-seo-design.md`
 
 **Interfaces:**
