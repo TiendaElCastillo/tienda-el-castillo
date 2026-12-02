@@ -31,3 +31,12 @@ Publicar promociones o torneos solo cuando estén confirmados. Responder a la ac
 
 ## Por qué se prepara así
 WhatsApp indica que las personas pueden encontrar canales mediante enlaces externos, compartiendo canales en la aplicación y navegando en el directorio. Su documentación sobre recomendaciones menciona la información del canal, las publicaciones, los seguidores, las reacciones, la frecuencia, la similitud temática, la ubicación/idioma y la actividad de los usuarios. La página web aporta una referencia pública enlazable; no garantiza una recomendación.
+
+
+## Estado verificado en producción (02-12-2026)
+- La portada de producción ya incluye la URL del canal en `Organization.sameAs` y varios enlaces visibles de invitación.
+- La portada también contiene la sección de comunidad y el CTA «Unirme al canal oficial».
+- El archivo `llms.txt` ya menciona que el canal publica novedades y no sustituye el soporte, pero no incluye el enlace directo al canal.
+- El sitemap de producción todavía no contiene una página específica del canal.
+
+Por eso esta nueva página no sustituye los enlaces existentes: añade una URL pública dedicada, con información clara y un enlace directo. En la migración, añadir la URL de la página al `llms.txt` y conservar los enlaces actuales de la portada.
