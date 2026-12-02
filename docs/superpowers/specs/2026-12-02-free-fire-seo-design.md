@@ -3,27 +3,33 @@
 **Fecha:** 2 de diciembre de 2026
 
 ## Intención
-Aumentar la posibilidad de que Google descubra y entienda la guía pública de Free Fire de Tienda El Castillo para jugadores en Cuba. Search Console actualmente muestra «Google no reconoce esta URL», aunque la URL publicada responde HTTP 200, es indexable y está listada en el sitemap.
+Aumentar la claridad y descubribilidad de la guía pública de Free Fire de Tienda El Castillo para jugadores en Cuba, especialmente quienes buscan diamantes de Free Fire LATAM por UID/Player ID.
 
-## Alcance y límites
-- Trabajar primero en una rama aislada del repositorio de desarrollo.
-- Tomar como base el contenido actual de producción de `recargar-free-fire-cuba.html`, no el HTML antiguo de la rama de desarrollo.
-- Alinear el title y el único H1 con la intención «diamantes Free Fire en Cuba por ID/UID».
-- Conservar la explicación real del servicio LATAM, los pasos de compra, la seguridad y la revisión de pagos.
-- Mejorar los enlaces internos hacia las guías de pagos y seguimiento, sin eliminar los enlaces existentes.
-- Mantener paquetes, precios, catálogo, login, checkout, pagos, Coronas, pedidos y Supabase fuera del alcance.
-- No publicar directamente en producción. La integración final requiere una revisión posterior.
+## Evidencia que motivó el trabajo
+Search Console mostró «Google no reconoce esta URL» para la guía de Free Fire, aunque la URL pública responde HTTP 200, es indexable y figura en el sitemap de producción. La auditoría no encontró incidencias técnicas generales. El title y H1 anteriores no mencionaban diamantes.
 
-## Enfoques considerados
-1. **Rehacer todo el SEO y generar más páginas:** descartado; aumentaría el riesgo de contenido duplicado y no aborda el problema concreto de indexación.
-2. **Cambiar solo el título:** demasiado limitado; deja sin comprobar enlaces internos y conserva el HTML antiguo del repositorio de desarrollo.
-3. **Actualizar solo la guía existente con el HTML de producción actual, title/H1 precisos, enlaces contextuales y pruebas:** elegido por ser acotado, verificable y reversible.
+## Decisión
+Actualizar la guía existente y su enlace entrante desde el hub, en lugar de crear otra página o reescribir toda la arquitectura.
 
-## Criterios de aceptación
-- Title y H1 incluyen «diamantes», «Free Fire» y «Cuba» sin repetición artificial.
-- Existe un solo H1.
-- Canonical y Open Graph apuntan a la URL pública corta en la raíz.
-- La guía enlaza al hub, pagos y seguimiento con textos descriptivos.
-- Se preservan región LATAM, UID, seguridad, métodos y revisión de pago; no se introducen precios ni promesas no verificadas.
-- Las pruebas automáticas verifican estos requisitos.
-- La rama no modifica la tienda pública ni Supabase.
+## Alcance
+- Usar como contenido base la versión actual de la guía publicada, no el HTML viejo del repositorio de desarrollo.
+- Alinear title, H1, descripción, metadatos sociales y nombre de WebPage structured data con la intención de diamantes Free Fire en Cuba.
+- Mantener canonical y hreflang en la URL pública corta de la raíz.
+- Conservar región LATAM, UID/Player ID, seguridad, pagos revisados y reglas reales de Coronas.
+- Reemplazar referencias a páginas ausentes de la rama de desarrollo por enlaces a recursos disponibles allí; mejorar el enlace entrante desde el hub.
+- Conservar GA4 y el helper PostHog de la página.
+- Aplicar la paleta azul/blanco definida para la marca.
+
+## Fuera de alcance
+- No modificar ni desplegar el repositorio de producción en esta tarea.
+- No cambiar catálogo, precios, paquetes, login, checkout, pagos, Coronas, pedidos, proveedores ni Supabase.
+- No generar páginas duplicadas, precios públicos, reseñas, cifras de búsqueda ni promesas de entrega instantánea.
+- No garantizar indexación ni posicionamiento.
+
+## Aceptación
+- Un solo H1, alineado con el title y contenido de la página.
+- Canonical, hreflang, OG URL y WebPage schema apuntan a la ruta corta canónica.
+- FAQPage y BreadcrumbList JSON-LD válidos.
+- Enlaces relativos solo hacia páginas presentes en la rama de desarrollo.
+- Sin precios públicos ni pérdida de medición.
+- Los cambios quedan en una PR hacia la rama de desarrollo; producción permanece intacta.
