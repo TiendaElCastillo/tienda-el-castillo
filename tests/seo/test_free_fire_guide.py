@@ -11,10 +11,14 @@ class FreeFireGuideSeoTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.html = HTML.read_text(encoding="utf-8")
+        cls.hub_html = (HTML.parent / "recargas-juegos-cuba.html").read_text(encoding="utf-8")
         cls.title = re.search(r"<title>(.*?)</title>", cls.html, re.S).group(1)
         cls.h1 = re.findall(r"<h1[^>]*>(.*?)</h1>", cls.html, re.S)
         cls.canonical = re.search(
             r'<link rel="canonical" href="([^"]+)"', cls.html
+        ).group(1)
+        cls.hreflang = re.search(
+            r'<link rel="alternate" hreflang="es-CU" href="([^"]+)"', cls.html
         ).group(1)
         cls.meta = dict(re.findall(
             r'<meta (?:property|name)="([^"]+)" content="([^"]*)"',
@@ -37,11 +41,16 @@ class FreeFireGuideSeoTests(unittest.TestCase):
             "Cómo recargar diamantes de Free Fire desde Cuba por ID",
         )
 
-    def test_canonical_and_open_graph_use_the_short_public_url(self):
+    def test_canonical_hreflang_and_social_metadata_use_the_short_url(self):
         self.assertEqual(self.canonical, PUBLIC_URL)
+        self.assertEqual(self.hreflang, PUBLIC_URL)
         self.assertEqual(self.meta.get("og:url"), PUBLIC_URL)
         self.assertEqual(
             self.meta.get("og:title"),
+            "Diamantes Free Fire en Cuba por ID | Tienda El Castillo",
+        )
+        self.assertEqual(
+            self.meta.get("twitter:title"),
             "Diamantes Free Fire en Cuba por ID | Tienda El Castillo",
         )
 
@@ -49,6 +58,12 @@ class FreeFireGuideSeoTests(unittest.TestCase):
         self.assertIn("./recargas-juegos-cuba.html", self.links)
         self.assertIn("./como-pagar-recargas-juegos-cuba.html", self.links)
         self.assertIn("./consultar-estado-recarga-cuba.html", self.links)
+
+    def test_hub_links_to_diamonds_guide_with_descriptive_anchor(self):
+        self.assertIn(
+            '<a href="./recargar-free-fire-cuba.html">Diamantes Free Fire LATAM por UID</a>',
+            self.hub_html,
+        )
 
     def test_guide_keeps_verified_region_and_safe_identifier(self):
         self.assertIn("latam", self.visible)
