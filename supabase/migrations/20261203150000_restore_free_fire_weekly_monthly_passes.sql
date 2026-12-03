@@ -16,6 +16,7 @@ SET active = true,
 WHERE game = 'Free Fire'
   AND provider_region = 'LATAM'
   AND provider_product_id IS NOT NULL
+  AND provider_currency = 'USD'
   AND provider_status = 'active'
   AND provider_in_stock IS TRUE
   AND provider_validation_supported IS TRUE
