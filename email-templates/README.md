@@ -17,11 +17,21 @@ Supabase Dashboard → Authentication → SMTP Settings.
 
 Valores de marca:
 - Sender name: `Tienda El Castillo 🏰`
-- From email: una dirección que controlemos y que el proveedor SMTP permita usar.
+- From email: `tiendaelcastillo.recargas@gmail.com`.
 
 No guardar contraseñas SMTP, app passwords ni claves API en este repositorio.
 
 ## Proveedor de correo
+
+Se seleccionó Gmail de la tienda como remitente: `tiendaelcastillo.recargas@gmail.com`.
+
+Configuración SMTP prevista para Gmail:
+- Host: `smtp.gmail.com`
+- Puerto: `587`
+- Seguridad: STARTTLS/TLS
+- Usuario SMTP: `tiendaelcastillo.recargas@gmail.com`
+- Contraseña SMTP: contraseña de aplicación de Google (no la contraseña normal de Gmail).
+
 Supabase Auth necesita un SMTP personalizado para enviar a clientes externos de manera fiable y permitir plantillas de marca en los proyectos Free recientes. La configuración afecta a todo el proyecto Auth (confirmaciones, recuperación y otros correos), no solo al restablecimiento de contraseña.
 
 Antes de cambiar SMTP en producción:
