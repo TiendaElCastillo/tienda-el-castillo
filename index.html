@@ -2345,7 +2345,7 @@ function gameProductsFor(name){
 }
 function priceForMethod(p,method){return method==="Transferencia CUP"?p.price_transfer:method==="Saldo móvil"?p.price_mobile:(method==="USDT"||method==="Saldo de Tienda El Castillo")?p.price_usdt:0}
 function gameCurrency(item){const n=fold(item?.name||"");if(n.includes("free fire"))return {icon:"💎",unit:"diamantes"};if(n.includes("mobile legends"))return {icon:"💎",unit:"diamantes"};if(n.includes("blood strike"))return {icon:"🪙",unit:"gold"};if(n.includes("arena breakout"))return {icon:"🪙",unit:"bonos"};if(n.includes("honor of kings"))return {icon:"💎",unit:"tokens"};if(n.includes("genshin"))return {icon:"💠",unit:"cristales génesis"};if(n.includes("wuthering"))return {icon:"💠",unit:"lunites"};if(n.includes("roblox"))return {icon:"R$",unit:"Robux"};return {icon:"✦",unit:"créditos"}}
-function packageQuantity(p,item){const meta=gameCurrency(item);const amount=Number(p.amount||0);return amount>0?money(amount)+" "+meta.unit:freeFireDisplayName(p)}
+function packageQuantity(p,item){const meta=gameCurrency(item);const amount=Number(p.amount||0);if(fold(p?.game||"")==="free fire"&&freeFirePackageGroup(p)==="booyah")return freeFireDisplayName(p);return amount>0?money(amount)+" "+meta.unit:freeFireDisplayName(p)}
 function isPaymentMethodReady(name){
  if(name==="Saldo de Tienda El Castillo")return Boolean(currentUser);
  if(typeof paymentMethods==="undefined")return false;
