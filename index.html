@@ -2237,6 +2237,19 @@ const gamePaymentCatalog=[
 function gameFor(name){return gameCatalog.find(item=>fold(item.name)===fold(name))||gameCatalog.find(item=>(item.match||[]).some(word=>fold(name).includes(fold(word))||fold(word).includes(fold(name))))}
 function isLevelUpPackage(p){return /paquete\s+de\s+(?:mejora|subida)\s+de\s+nivel|level\s*up/i.test(fold(String(p.name||"")));}
 function freeFirePackageGroup(p){const label=fold(String(p.name||"")+" "+String(p.description||""));if(/paquete\s+de\s+(?:mejora|subida)\s+de\s+nivel|level\s*up/.test(label))return "levels";if(/booyah/.test(label))return "booyah";if(/twilight|\bpass\b|\bpase\b|semanal|mensual|weekly|monthly|elite\s+pack/.test(label))return "passes";return "diamonds";}
+function isHiddenFreeFireBasicWeeklyProduct(product){
+ if(fold(product?.game||"")!=="free fire")return false;
+ const name=fold(String(product?.name||""));
+ return /semanal|weekly/.test(name)&&/basico|basic/.test(name);
+}
+function freeFireDisplayName(product){
+ if(fold(product?.game||"")==="free fire"&&freeFirePackageGroup(product)==="booyah")return "Pase Booyah";
+ return String(product?.name||"");
+}
+function customerPackageDisplayName(game,name){
+ if(fold(game||"")==="free fire"&&/booyah/.test(fold(String(name||""))))return "Pase Booyah";
+ return String(name||"");
+}
 function packageSortValue(p){
  const amount=Number(p.amount||0);if(Number.isFinite(amount)&&amount>0)return amount;
  const label=fold(String(p.name||"")+" "+String(p.description||""));
@@ -2275,7 +2288,7 @@ function mobileLegendsCatalogCategory(product){
  return null;
 }
 function isStorefrontVisibleProduct(product){
- if(product?.storefront_visible!==true)return false;
+ if(product?.storefront_visible!==true||isHiddenFreeFireBasicWeeklyProduct(product))return false;
  return !fold(product?.game||"").includes("mobile legends")||mobileLegendsCatalogCategory(product)!==null;
 }
 const mobileLegendsDiamondImages={
@@ -2332,7 +2345,7 @@ function gameProductsFor(name){
 }
 function priceForMethod(p,method){return method==="Transferencia CUP"?p.price_transfer:method==="Saldo móvil"?p.price_mobile:(method==="USDT"||method==="Saldo de Tienda El Castillo")?p.price_usdt:0}
 function gameCurrency(item){const n=fold(item?.name||"");if(n.includes("free fire"))return {icon:"💎",unit:"diamantes"};if(n.includes("mobile legends"))return {icon:"💎",unit:"diamantes"};if(n.includes("blood strike"))return {icon:"🪙",unit:"gold"};if(n.includes("arena breakout"))return {icon:"🪙",unit:"bonos"};if(n.includes("honor of kings"))return {icon:"💎",unit:"tokens"};if(n.includes("genshin"))return {icon:"💠",unit:"cristales génesis"};if(n.includes("wuthering"))return {icon:"💠",unit:"lunites"};if(n.includes("roblox"))return {icon:"R$",unit:"Robux"};return {icon:"✦",unit:"créditos"}}
-function packageQuantity(p,item){const meta=gameCurrency(item);const amount=Number(p.amount||0);return amount>0?money(amount)+" "+meta.unit:p.name}
+function packageQuantity(p,item){const meta=gameCurrency(item);const amount=Number(p.amount||0);if(fold(p?.game||"")==="free fire"&&freeFirePackageGroup(p)==="booyah")return freeFireDisplayName(p);return amount>0?money(amount)+" "+meta.unit:freeFireDisplayName(p)}
 function isPaymentMethodReady(name){
  if(name==="Saldo de Tienda El Castillo")return Boolean(currentUser);
  if(typeof paymentMethods==="undefined")return false;
@@ -2369,7 +2382,7 @@ function freeFirePlanIcon(p,item){
   else if(amount===341||amount===572){src="ff-diamonds-small-medium.webp";position="100%";alt="Paquete de diamantes"}
   else if(amount===1166||amount===2398||amount===6160){src="ff-diamonds-chest-booyah.webp";alt="Paquete grande de diamantes"}
  }else if(group==="booyah"){
-  src="ff-diamonds-chest-booyah.webp";position="100%";alt="Pase Booyah Premium";
+  src="ff-diamonds-chest-booyah.webp";position="100%";alt="Pase Booyah";
  }else if(group==="passes"){
   if(/mensual|monthly/.test(label)){src="ff-monthly.webp";size="contain";alt="Tarjeta mensual"}
   else if(/semanal|weekly/.test(label)&&/basica|basico|basic/.test(label)){src="ff-weekly-blue-purple.webp";alt="Tarjeta semanal básica"}
@@ -2392,7 +2405,7 @@ function gamePlanCard(p,item,method){
    '<button class="primary-btn mlbb-plan-buy" type="button" onclick="return openGamePlanCheckout(this)" data-buy-product="'+id+'" data-payment-method="'+pay+'">Comprar</button></article>';
  }
  return '<article class="game-plan-card game-plan-clickable" data-product-id="'+id+'" data-payment-method="'+pay+'">'+
- '<div class="plan-currency">'+freeFirePlanIcon(p,item)+'</div><div class="plan-info"><strong>'+clean(packageQuantity(p,item))+'</strong><small>'+clean(p.name)+'</small></div>'+
+ '<div class="plan-currency">'+freeFirePlanIcon(p,item)+'</div><div class="plan-info"><strong>'+clean(packageQuantity(p,item))+'</strong><small>'+clean(freeFireDisplayName(p))+'</small></div>'+
  '<div class="plan-price"><strong>'+money(price)+'</strong><small>'+clean(gamePaymentCatalog.find(x=>x.name===method)?.unit||"")+'</small></div>'+
  '<button class="primary-btn plan-buy" type="button" onclick="return openGamePlanCheckout(this)" data-buy-product="'+id+'" data-payment-method="'+pay+'">Comprar <span aria-hidden="true">→</span></button></article>';
 }
@@ -2487,7 +2500,7 @@ function productArtwork(p){
  }
  let file="",position="0%",alt="",caption="";
  if(isFreeFire&&group==="booyah"){
-  file="ff-diamonds-chest-booyah.webp";position="100%";alt="Pase Booyah Premium de Free Fire";caption="Booyah Pass Premium";
+  file="ff-diamonds-chest-booyah.webp";position="100%";alt="Pase Booyah de Free Fire";caption="Pase Booyah";
  }else if(isFreeFire&&group==="diamonds"){
   caption=amount.toLocaleString("es-ES")+" diamantes";
   if(amount===110){file="ff-diamonds-small-medium.webp";alt="Paquete de 110 diamantes de Free Fire"}
@@ -2504,7 +2517,7 @@ function productArtwork(p){
 function productCard(p){
  const options=[["CUP",p.price_transfer,"CUP","Transferencia CUP"],["Saldo",p.price_mobile,"saldo","Saldo móvil"],["USDT",p.price_usdt,"USDT","USDT"]].filter(item=>Number(item[1])>0&&isPaymentMethodReady(item[3]));
  const prices=options.length?options.map(item=>'<div class="price-option"><small>'+item[0]+'</small><strong>'+money(item[1])+' '+item[2]+'</strong></div>').join(""):'<div class="price-option"><small>Precio</small><strong>Por confirmar</strong></div>';
- const regionTag=p.provider_product_id?'<span class="provider-region-tag">'+(fold(p.game||"").includes("mobile legends")?"Región ":"Servidor ")+clean(p.provider_region||"")+'</span>':"";return '<article class="catalog-product catalog-product-clickable" data-product-id="'+clean(p.id)+'"><div class="product-head"><span class="product-game">'+clean(p.game)+'</span><span class="product-badge"><span aria-hidden="true">✓</span> Disponible</span></div>'+regionTag+productArtwork(p)+'<h3>'+clean(p.name)+'</h3><p>'+clean(p.description||"Recarga digital por ID. Disponibilidad sujeta a confirmación.")+'</p><div class="product-prices">'+prices+'</div><button class="primary-btn block-btn" type="button" onclick="openCheckout(\''+clean(p.id)+'\')">Elegir paquete <span aria-hidden="true">→</span></button></article>';
+ const regionTag=p.provider_product_id?'<span class="provider-region-tag">'+(fold(p.game||"").includes("mobile legends")?"Región ":"Servidor ")+clean(p.provider_region||"")+'</span>':"";return '<article class="catalog-product catalog-product-clickable" data-product-id="'+clean(p.id)+'"><div class="product-head"><span class="product-game">'+clean(p.game)+'</span><span class="product-badge"><span aria-hidden="true">✓</span> Disponible</span></div>'+regionTag+productArtwork(p)+'<h3>'+clean(freeFireDisplayName(p))+'</h3><p>'+clean(p.description||"Recarga digital por ID. Disponibilidad sujeta a confirmación.")+'</p><div class="product-prices">'+prices+'</div><button class="primary-btn block-btn" type="button" onclick="openCheckout(\''+clean(p.id)+'\')">Elegir paquete <span aria-hidden="true">→</span></button></article>';
 }
 function availableFor(item){const words=item.match||[fold(item.name)];return products.filter(p=>{if(!isGlobalMobileLegendsProduct(p)||!isStorefrontVisibleProduct(p))return false;if(item.kind==="gift"&&!isGiftCard(p))return false;if(item.kind!=="gift"&&(isGiftCard(p)||isLevelUpPackage(p)))return false;const label=fold(String(p.game||"")+" "+String(p.name||""));return words.some(w=>label.includes(fold(w)))})}
 function gameTile(item){const matches=availableFor(item);const fallback=item.fallbackImage? ' data-fallback="'+clean(item.fallbackImage)+'" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}else{this.remove()}"':' onerror="this.onerror=null;this.remove()"';const image=item.image?'<img class="game-art-image" src="'+clean(item.image)+'" alt="" loading="lazy" decoding="async" width="180" height="235"'+fallback+'><span class="game-art-image-shade" aria-hidden="true"></span>':"";return '<button class="game-tile" type="button" onclick="chooseGame(&quot;'+clean(item.name)+'&quot;)"><div class="game-art art-'+item.art+'" role="img" aria-label="Imagen de '+clean(item.name)+'">'+image+'<span class="art-tag">'+item.tag+'</span></div><div class="tile-info"><div class="tile-title">'+clean(item.name)+'</div><div class="tile-meta">'+(matches.length?matches.length+' paquete(s)':'Planes en preparación')+'</div><span class="tile-status '+(matches.length?'':'off')+'">'+(matches.length?'Ver paquetes':'Próximamente')+'</span></div></button>'}
@@ -2570,7 +2583,7 @@ function productSearchHaystack(product){
   const group=freeFirePackageGroup(product);
   if(group==="diamonds")pieces.push("diamantes diamond diamonds");
   if(group==="passes")pieces.push("pase pases membresia membership semanal weekly");
-  if(group==="booyah")pieces.push("booyah pase premium");
+  if(group==="booyah")pieces.push("booyah pase");
   if(group==="levels")pieces.push("nivel level up");
  }
  if(foldedGame.includes("mobile legends")){
@@ -2970,7 +2983,7 @@ function openCheckout(productId,preferredMethod){
  resetPlayerValidation();
  updateCheckoutStage("player");
  if($("checkoutPlayerMsg"))$("checkoutPlayerMsg").textContent="";
- productField.innerHTML='<option value="'+clean(p.id)+'">'+clean(p.game)+' - '+clean(p.name)+'</option>';
+ productField.innerHTML='<option value="'+clean(p.id)+'">'+clean(p.game)+' - '+clean(freeFireDisplayName(p))+'</option>';
  productField.value=String(p.id);
  productField.disabled=true;
  if($("playerZone"))$("playerZone").value="";
@@ -2978,7 +2991,7 @@ function openCheckout(productId,preferredMethod){
  $("reference").value="";$("senderPhone").value="";$("reportedAmount").value="";
  $("paymentProof").value="";previewPaymentProof();
  if(preferredMethod&&Number(priceForMethod(p,preferredMethod))>0)$("payment").value=preferredMethod;
- $("selectedProductText").textContent=p.game+" · "+p.name;
+ $("selectedProductText").textContent=p.game+" · "+freeFireDisplayName(p);
  $("ordermsg").textContent="";
  updateCheckoutSummary();
  syncPlayerRegionUI();
@@ -3026,7 +3039,7 @@ function updateCheckoutSummary(){
  const unit=isWallet?"USD":method==="USDT"?"USDT":"CUP";
  const amount=Number(raw)>0?(isWallet?moneyUSD(raw):money(raw)):"—",label=Number(raw)>0?unit:"Sin métodos configurados";
  const regionLine=p.provider_region?'<small>Región de recarga '+clean(p.provider_region)+(requiresPlayerValidation(p)?' · Comprobación de ID obligatoria':'')+'</small>':'<small>Precio final según el método de pago</small>';
- $("checkoutSummary").innerHTML='<div><strong>'+clean(p.game)+' · '+clean(p.name)+'</strong>'+regionLine+'</div><div class="checkout-total"><strong>'+amount+'</strong><small>'+label+'</small></div>';
+ $("checkoutSummary").innerHTML='<div><strong>'+clean(p.game)+' · '+clean(freeFireDisplayName(p))+'</strong>'+regionLine+'</div><div class="checkout-total"><strong>'+amount+'</strong><small>'+label+'</small></div>';
  syncPlayerRegionUI();
  const walletNote=$("walletCheckoutNote");
  if(walletNote){
@@ -3635,7 +3648,7 @@ async function loadMyOrders(){
    ?'<div class="order-actions"><button type="button" class="secondary-btn" data-cancel-unsubmitted data-order-id="'+clean(o.id)+'" data-order-code="'+clean(o.order_code)+'">Cancelar pedido incompleto</button></div><p class="track-note">Úsalo solo si no has pagado ni enviado dinero. No cancela transferencias ni devuelve pagos.</p>'
    :"";
   return '<article class="order-card" data-order-card-id="'+clean(o.id)+'"><div class="order-code">Pedido '+clean(o.order_code)+'</div>'+
-   '<strong>'+clean(o.game)+' · '+clean(o.package_name)+'</strong>'+
+   '<strong>'+clean(o.game)+' · '+clean(customerPackageDisplayName(o.game,o.package_name))+'</strong>'+
    (o.provider_region?'<span class="order-region-pill">🌐 Región de recarga · '+clean(o.provider_region)+'</span>':"")+
    '<div class="order-player-box"><span>Cuenta destinataria</span><strong>'+clean(o.player_name||"Nombre no disponible")+'</strong><small>ID de jugador: '+clean(o.player_id||"No disponible")+'</small></div>'+
    '<div class="order-detail">'+money(o.price)+' '+clean(o.payment_method)+(o.payment_source==="wallet"?" · USD":"")+'<br>'+(o.payment_source==="wallet"?"Pago descontado de billetera<br>":"")+'Creado: '+new Date(o.created_at).toLocaleString("es-CU")+'</div>'+
